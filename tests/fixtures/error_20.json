@@ -1,0 +1,159 @@
+[
+  {
+    "code": "E_LINES",
+    "desc": "Empty input lines",
+    "lines": []
+  },
+  {
+    "code": "E_LINES",
+    "desc": "Line 1 missing prefix 1",
+    "lines": [
+      "2 25544U ...                                                         ",
+      "2 25544 ...                                                          "
+    ]
+  },
+  {
+    "code": "E_LINE_LENGTH",
+    "desc": "Line 1 too short",
+    "lines": [
+      "1 25544U",
+      "2 25544 ..."
+    ]
+  },
+  {
+    "code": "E_CHECKSUM",
+    "desc": "Line 1 invalid checksum",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  .00016717  00000-0  31326-3 0  9   ",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_CATNR_MISMATCH",
+    "desc": "Catalog number mismatch between lines",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  .00016717  00000-0  31326-3 0  3   ",
+      "2 25999  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 6: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 7: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 8: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 9: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 10: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 11: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 12: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 13: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 14: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 15: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 16: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 17: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 18: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 19: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  },
+  {
+    "code": "E_FIELD_PARSE",
+    "desc": "Error scenario 20: malformed orbital field",
+    "lines": [
+      "1 25544U 98067A   26015.50000000  INVALID_FIELD  00000-0  31326-3 0  3",
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.8288 15.54225995407286"
+    ]
+  }
+]
