@@ -119,3 +119,20 @@ To connect `tlegate`'s MCP server to AI clients (Claude Desktop, Cursor, Claude 
 Distributed under the **Apache-2.0 License**. See `LICENSE` for more information.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+## Use Cases & FAQ
+
+### How to convert CCSDS OMM JSON to TLE without losing precision?
+CCSDS OMM uses floating-point fields while NORAD TLE enforces fixed-width decimal truncation (e.g., 7 decimal places for eccentricity). `tlegate convert input.json --to tle` explicitly audits and warns about every lossy field truncation before outputting TLE lines.
+
+### How to validate NORAD TLE checksums and line lengths in Python or CLI?
+Run `tlegate validate data.tle --strict` via CLI, or invoke the `validate_tles` tool via the built-in MCP server to verify 69-character line lengths, Modulo-10 checksums, and orbital parameter bounds offline.
+
+### How to detect satellite orbit drift between two TLE epochs?
+Run `tlegate diff old.tle new.tle` (or call `diff_tles` via MCP) to compute epoch time spans and element deltas (semi-major axis, eccentricity, inclination, RAAN, argument of perigee, mean anomaly, and mean motion).
+
+## Enterprise & Commercial Support
+
+Looking for **high-volume constellation monitoring (10,000+ objects)**, **automated maneuver confidence scoring**, **CCSDS compliance audit reports**, or **private on-premise deployment**?
+- Open an issue using our [Feature Request / Enterprise Inquiry](.github/ISSUE_TEMPLATE/feature_request.md) template.
+- For commercial licensing and custom engineering support, contact: `starship-aerospace@example.com` *(replace with your real email)*.
