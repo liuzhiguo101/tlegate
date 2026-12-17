@@ -136,3 +136,5 @@ Run `tlegate diff old.tle new.tle` (or call `diff_tles` via MCP) to compute epoc
 Looking for **high-volume constellation monitoring (10,000+ objects)**, **automated maneuver confidence scoring**, **CCSDS compliance audit reports**, or **private on-premise deployment**?
 - Open an issue using our [Feature Request / Enterprise Inquiry](.github/ISSUE_TEMPLATE/feature_request.md) template.
 - For commercial licensing and custom engineering support, contact: `irontechmark@gmail.com`.
+
+<!-- mcp-name: io.github.liuzhiguo101/tlegate -->

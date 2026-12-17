@@ -1,6 +1,6 @@
 [project]
 name = "tlegate"
-version = "0.1.1"
+version = "0.1.2"
 description = "Offline-first, strictly-validated, batch-capable, diffable TLE/OMM conversion and audit engine."
 readme = "README.md"
 requires-python = ">=3.10"
