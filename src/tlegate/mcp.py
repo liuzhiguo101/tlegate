@@ -10,7 +10,13 @@ import json
 
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
-from mcp.types import CallToolResult, ListToolsResult, TextContent, Tool
+from mcp.types import (
+    CallToolResult,
+    ListToolsResult,
+    TextContent,
+    Tool,
+    ToolAnnotations,
+)
 
 from tlegate.convert import (
     convert_to_omm_csv_rows,
@@ -28,50 +34,118 @@ from tlegate.parse_tle import parse_tle_lines
 from tlegate.rules import validate_tle_record
 
 
+READ_ONLY_ANNOTATIONS = ToolAnnotations(
+    readOnlyHint=True,
+    destructiveHint=False,
+    idempotentHint=True,
+    openWorldHint=False,
+)
+
+
 async def handle_list_tools(context, params) -> ListToolsResult:
     return ListToolsResult(
         tools=[
             Tool(
                 name="validate_tles",
-                description="Strictly validate TLE records in text content, returning structured audit report, error codes, and fix hints.",
+                description=(
+                    "Strictly validate raw Two-Line Element (TLE) records in text content for format compliance, "
+                    "NORAD checksums, and orbital parameter bounds as a stateless, read-only check. "
+                    "Use this tool first when input TLE quality is uncertain or to diagnose syntax errors; "
+                    "use `convert_tles` instead to transform valid TLEs into OMM-JSON, OMM-CSV, or normalized TLE, "
+                    "or use `diff_tles` to compare orbital drift between two epochs. "
+                    "Returns a structured JSON audit report containing per-record status ('OK', 'WARN', or 'ERROR'), "
+                    "error codes, line numbers, and actionable fix hints."
+                ),
+                annotations=READ_ONLY_ANNOTATIONS,
                 input_schema={
                     "type": "object",
                     "properties": {
-                        "content": {"type": "string", "description": "Raw TLE file content"},
-                        "strict": {"type": "boolean", "description": "Enforce strict rules", "default": True}
+                        "content": {
+                            "type": "string",
+                            "description": "Raw TLE text content containing one or more 2-line or 3-line (with satellite name header) TLE records.",
+                        },
+                        "strict": {
+                            "type": "boolean",
+                            "description": "If True (default), enforce strict NORAD checksum and column-alignment rules; if False, allow minor formatting tolerances and emit warnings instead of hard failures where applicable.",
+                            "default": True,
+                        },
                     },
-                    "required": ["content"]
-                }
+                    "required": ["content"],
+                },
             ),
             Tool(
                 name="convert_tles",
-                description="Convert TLE records to target format (omm-json, omm-csv, tle).",
+                description=(
+                    "Convert raw Two-Line Element (TLE) records into `omm-json`, `omm-csv`, or normalized `tle` "
+                    "formats in a stateless, read-only transformation. "
+                    "Use this tool when downstream workflows require CCSDS OMM JSON/CSV or cleaned TLE text; "
+                    "use `validate_tles` first to inspect malformed TLEs, or `diff_tles` to compare two TLE sets. "
+                    "Returns a formatted JSON array string (`omm-json`), headered CSV text (`omm-csv`), or newline-joined TLE text (`tle`); "
+                    "returns a structured JSON error payload with fix hints if parsing fails, "
+                    "and permits lossy field truncation/omission when serializing to `tle` only if `allow_lossy=True`."
+                ),
+                annotations=READ_ONLY_ANNOTATIONS,
                 input_schema={
                     "type": "object",
                     "properties": {
-                        "content": {"type": "string"},
-                        "target_format": {"type": "string", "enum": ["omm-json", "omm-csv", "tle"], "default": "omm-json"},
-                        "strict": {"type": "boolean", "default": True},
-                        "allow_lossy": {"type": "boolean", "default": False}
+                        "content": {
+                            "type": "string",
+                            "description": "Raw TLE text content containing one or more 2-line or 3-line TLE records to convert.",
+                        },
+                        "target_format": {
+                            "type": "string",
+                            "enum": ["omm-json", "omm-csv", "tle"],
+                            "default": "omm-json",
+                            "description": "Target output format: 'omm-json' (CCSDS OMM JSON array string), 'omm-csv' (CSV text with header row), or 'tle' (normalized 2-line/3-line TLE text).",
+                        },
+                        "strict": {
+                            "type": "boolean",
+                            "default": True,
+                            "description": "If True (default), enforce strict TLE parsing rules and fail with structured error details on invalid records; if False, attempt lenient parsing.",
+                        },
+                        "allow_lossy": {
+                            "type": "boolean",
+                            "default": False,
+                            "description": "If False (default), reject conversions to `tle` when extended fields would be lost or truncated; if True, allow lossy serialization by omitting or truncating unrepresentable fields.",
+                        },
                     },
-                    "required": ["content", "target_format"]
-                }
+                    "required": ["content", "target_format"],
+                },
             ),
             Tool(
                 name="diff_tles",
-                description="Compare two TLE sets (old and new) and compute orbital element drifts.",
+                description=(
+                    "Compare two TLE sets (`old_content` vs `new_content`) pairwise in record order to compute "
+                    "epoch time delta and orbital element drifts in a stateless, read-only operation. "
+                    "Use this tool to track orbital decay or maneuver changes between baseline and updated TLEs; "
+                    "use `validate_tles` to check single-set syntax, or `convert_tles` to export OMM/TLE formats. "
+                    "Returns a structured drift report formatted per `format_type` (JSON array/object by default); "
+                    "returns a structured JSON error payload if either input cannot be parsed."
+                ),
+                annotations=READ_ONLY_ANNOTATIONS,
                 input_schema={
                     "type": "object",
                     "properties": {
-                        "old_content": {"type": "string"},
-                        "new_content": {"type": "string"},
-                        "format_type": {"type": "string", "default": "json"}
+                        "old_content": {
+                            "type": "string",
+                            "description": "Baseline (earlier epoch) raw TLE text content containing one or more 2-line or 3-line TLE records.",
+                        },
+                        "new_content": {
+                            "type": "string",
+                            "description": "Target (later epoch) raw TLE text content containing corresponding 2-line or 3-line TLE records paired in order with `old_content`.",
+                        },
+                        "format_type": {
+                            "type": "string",
+                            "default": "json",
+                            "description": "Output report serialization format: 'json' (default, returns structured JSON drift metrics) or human-readable text format (e.g., 'text' or 'markdown', if supported by the formatter).",
+                        },
                     },
-                    "required": ["old_content", "new_content"]
-                }
-            )
+                    "required": ["old_content", "new_content"],
+                },
+            ),
         ]
     )
+
 
 async def handle_call_tool(context, params) -> CallToolResult:
     name = params.name

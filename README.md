@@ -5,7 +5,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%28%2B%29-blue.svg)](https://www.python.org/)
 [![Pytest CI](https://img.shields.io/badge/pytest-passing-green.svg)](https://pytest.org/)
-
+[![tlegate MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/liuzhiguo101/tlegate/badges/score.svg)](https://glama.ai/mcp/servers/liuzhiguo101/tlegate)
 ---
 
 ## Core Pain Points & Architectural Superiority
