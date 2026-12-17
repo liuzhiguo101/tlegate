@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.liuzhiguo101/tlegate",
+  "description": "Offline-first satellite TLE/OMM validation, format conversion, and orbital drift audit MCP.",
+  "repository": {
+    "url": "https://github.com/liuzhiguo101/tlegate",
+    "source": "github",
+    "id": "1498587066"
+  },
+  "version": "0.1.2",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "tlegate",
+      "version": "0.1.2",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

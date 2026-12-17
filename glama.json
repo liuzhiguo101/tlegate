@@ -1,1 +1,4 @@
-﻿{"$schema": "https://glama.ai", "maintainers": ["liuzhiguo101"]}
+﻿{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["liuzhiguo101"]
+}
