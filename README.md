@@ -42,8 +42,9 @@ python -m tlegate.cli validate tests/fixtures/golden_30.json --strict
 
 ### 2. Convert TLE to OMM JSON
 ```bash
-python -m tlegate.cli convert input.tle --target-format omm-json --output omm.json
+python -m tlegate.cli convert input.tle --to omm-json --out omm.json
 ```
+
 
 ### 3. Compute Differential (Diff) between Two TLE Versions
 ```bash
@@ -66,9 +67,13 @@ Validates TLE or OMM records with strict compliance checks.
 Converts orbital data between TLE and OMM formats.
 - **Syntax**: `tlegate convert <file> [OPTIONS]`
 - **Options**:
-  - `--target-format <format>`: Target format (`omm-json`, `omm-csv`, `tle`).
-  - `--allow-lossy`: Permit truncation for NORAD catalog numbers > 99,999 in classic TLE format.
-  - `--output <path>`: Output file path.
+  - `--to <format>`: Target format (`omm-json`, `omm-csv`, `tle`, default: `omm-json`).
+  - `--strict / --no-strict`: Enforce strict validation rules (default: `strict`).
+  - `--allow-lossy / --no-allow-lossy`: Permit truncation for NORAD catalog numbers > 99,999 in classic TLE format.
+  - `--out <path>`: Output file path.
+  - `--report <path>`: Path to output audit report.
+  - `--report-format <format>`: Report format (`json`, `markdown`, `text`, default: `json`).
+
 
 ### `diff`
 Computes differential changes across two TLE/OMM snapshots.
