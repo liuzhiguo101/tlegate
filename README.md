@@ -56,30 +56,30 @@ python -m tlegate.cli diff old.tle new.tle --format json
 ## Complete CLI Command Manual
 
 ### `validate`
-Validates TLE or OMM records with strict compliance checks.
+Validates TLE or OMM records with strict compliance checks (Exit codes: `0` OK, `2` WARN, `3` ERROR).
 - **Syntax**: `tlegate validate <file> [OPTIONS]`
 - **Options**:
-  - `--strict / --no-strict`: Enforce strict rule checks (default: strict).
+  - `--strict / --no-strict`: Enforce strict rule checks (default: `strict`).
   - `--report <path>`: Output structured audit report JSON/markdown/text.
-  - `--report-format <format>`: `json`, `markdown`, or `text`.
+  - `--report-format <format>`: `json`, `markdown`, or `text` (default: `json`).
 
 ### `convert`
 Converts orbital data between TLE and OMM formats.
 - **Syntax**: `tlegate convert <file> [OPTIONS]`
 - **Options**:
-  - `--to <format>`: Target format (`omm-json`, `omm-csv`, `tle`, default: `omm-json`).
-  - `--strict / --no-strict`: Enforce strict validation rules (default: `strict`).
-  - `--allow-lossy / --no-allow-lossy`: Permit truncation for NORAD catalog numbers > 99,999 in classic TLE format.
-  - `--out <path>`: Output file path.
-  - `--report <path>`: Path to output audit report.
-  - `--report-format <format>`: Report format (`json`, `markdown`, `text`, default: `json`).
-
+    - `--to <format>`: Target format (`omm-json`, `omm-csv`, `tle`, default: `omm-json`).
+    - `--strict / --no-strict`: Enforce strict validation rules (default: `strict`).
+    - `--allow-lossy / --no-allow-lossy`: Permit truncation for NORAD catalog numbers > 99,999 in classic TLE format.
+    - `--out <path>`: Output file path.
+    - `--report <path>`: Path to output audit report.
+    - `--report-format <format>`: Report format (`json`, `markdown`, `text`, default: `json`).
 
 ### `diff`
 Computes differential changes across two TLE/OMM snapshots.
 - **Syntax**: `tlegate diff <old_file> <new_file> [OPTIONS]`
 - **Options**:
-  - `--format <format>`: Output format (`json` or `markdown`).
+  - `--format <format>`: Output format (`json`, `markdown`, or `text`, default: `text`).
+
 
 ### `mcp`
 Starts the Model Context Protocol (MCP) server over stdio.
