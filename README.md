@@ -118,7 +118,6 @@ To connect `tlegate`'s MCP server to AI clients (Claude Desktop, Cursor, Claude 
 
 Distributed under the **Apache-2.0 License**. See `LICENSE` for more information.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ## Use Cases & FAQ
 
