@@ -33,7 +33,6 @@ from tlegate.model import AuditResult, TLEError
 from tlegate.parse_tle import parse_tle_lines
 from tlegate.rules import validate_tle_record
 
-
 READ_ONLY_ANNOTATIONS = ToolAnnotations(
     readOnlyHint=True,
     destructiveHint=False,
@@ -57,7 +56,7 @@ async def handle_list_tools(context, params) -> ListToolsResult:
                     "error codes, line numbers, and actionable fix hints."
                 ),
                 annotations=READ_ONLY_ANNOTATIONS,
-                input_schema={
+                inputSchema={
                     "type": "object",
                     "properties": {
                         "content": {
@@ -85,7 +84,7 @@ async def handle_list_tools(context, params) -> ListToolsResult:
                     "and permits lossy field truncation/omission when serializing to `tle` only if `allow_lossy=True`."
                 ),
                 annotations=READ_ONLY_ANNOTATIONS,
-                input_schema={
+                inputSchema={
                     "type": "object",
                     "properties": {
                         "content": {
@@ -123,7 +122,7 @@ async def handle_list_tools(context, params) -> ListToolsResult:
                     "returns a structured JSON error payload if either input cannot be parsed."
                 ),
                 annotations=READ_ONLY_ANNOTATIONS,
-                input_schema={
+                inputSchema={
                     "type": "object",
                     "properties": {
                         "old_content": {
@@ -226,11 +225,21 @@ async def handle_call_tool(context, params) -> CallToolResult:
     except Exception as ex:
         return CallToolResult(content=[TextContent(type="text", text=json.dumps({"error": {"code": "E_INTERNAL", "message": str(ex)}}, indent=2))])
 
-server = Server(
-    "tlegate-mcp-server",
-    on_list_tools=handle_list_tools,
-    on_call_tool=handle_call_tool
-)
+server = Server("tlegate-mcp-server")
+
+@server.list_tools()
+async def list_tools() -> list[Tool]:
+    res = await handle_list_tools(None, None)
+    return res.tools
+
+@server.call_tool()
+async def call_tool(name: str, arguments: dict) -> list[TextContent]:
+    class DummyParams:
+        def __init__(self, name, arguments):
+            self.name = name
+            self.arguments = arguments
+    res = await handle_call_tool(None, DummyParams(name, arguments))
+    return [c for c in res.content if isinstance(c, TextContent)]
 
 async def main():
     async with stdio_server() as (read_stream, write_stream):

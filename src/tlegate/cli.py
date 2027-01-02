@@ -18,7 +18,6 @@ from tlegate.diff import (
     format_diff_report,
     parse_records_from_content,
 )
-from tlegate.mcp import run_mcp_server
 from tlegate.model import AuditResult, ParsedTLE, TLEError
 from tlegate.parse_omm import parse_omm_json
 from tlegate.parse_tle import parse_tle_lines
@@ -243,6 +242,7 @@ def diff(
 def mcp():
     """Start the standard MCP server using stdio transport."""
     typer.echo("Starting tlegate MCP Server (stdio transport)...", err=True)
+    from tlegate.mcp import run_mcp_server
     run_mcp_server()
 
 @app.command()

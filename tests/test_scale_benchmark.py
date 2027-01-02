@@ -1,13 +1,15 @@
 """
 Scale benchmark and high-volume performance test for tlegate (5,000 records).
 """
-import time
 import json
+import time
 from pathlib import Path
+
 import pytest
-from tlegate.parse_tle import parse_tle_lines
-from tlegate.diff import parse_records_from_content
+
 from tlegate.convert import convert_to_omm_json
+from tlegate.diff import parse_records_from_content
+
 
 def test_scale_benchmark_5000_records():
     fixture_path = Path("tests/fixtures/golden_30.json")
